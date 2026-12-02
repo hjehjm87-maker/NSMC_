@@ -15,27 +15,7 @@ pip install -r requirements.txt
 
 # 2) 노트북 또는 파이썬 스크립트 실행 (전처리 -> 어휘 구축 -> 학습/평가 -> 예측)
 jupyter notebook "NSMC_감성분석_프로젝트 (3).ipynb"
-'''
-## 4. 주요 결과
-| 모델 | Valid Acc | Valid Macro-F1 | Test Acc | Test Macro-F1 |
-| :--- | :---: | :---: | :---: | :---: |
-| A. 다수 클래스 기준선 | 0.5017 | 0.3341 | 0.4973 | 0.3321 |
-| 참고. Naive Bayes | 0.8283 | 0.8282 | 0.8252 | 0.8251 |
-| B. LSTM (고정 패딩 100) | 0.5017 | 0.3341 | 0.4973 | 0.3321 |
-| C. LSTM (`pack_padded` 실제 길이) | 0.8203 | 0.8203 | 0.8202 | 0.8202 |
-
-- 고정 패딩(100)을 적용한 모델 B는 짧은 리뷰 위주 특성상 `<PAD>` 비율이 높아 학습이 정체되었으나, 실제 길이를 반영한 `pack_padded_sequence` 모델 C는 Test Macro-F1 `0.8202`를 기록했습니다[cite: 1, 3].
-- 오류 분석 10개 및 새 입력 5개 예측 결과는 저장소 내 결과 파일(`results.json`, `new_inputs_predictions.json`) 및 보고서에 수록했습니다[cite: 1, 3, 4].
-
-## 3. 설치 및 실행 명령
-```bash
-# 1) 패키지 설치
-pip install -r requirements.txt
-
-# 2) 노트북 또는 파이썬 스크립트 실행 (전처리 -> 어휘 구축 -> 학습/평가 -> 예측)
-jupyter notebook "NSMC_감성분석_프로젝트 (3).ipynb"
 ```
-
 ## 4. 주요 결과
 | 모델 | Valid Acc | Valid Macro-F1 | Test Acc | Test Macro-F1 |
 | :--- | :---: | :---: | :---: | :---: |
@@ -47,17 +27,4 @@ jupyter notebook "NSMC_감성분석_프로젝트 (3).ipynb"
 - 고정 패딩(100)을 적용한 모델 B는 짧은 리뷰 위주 특성상 `<PAD>` 비율이 높아 학습이 정체되었으나, 실제 길이를 반영한 `pack_padded_sequence` 모델 C는 Test Macro-F1 `0.8202`를 기록했습니다.
 - 오류 분석 10개 및 새 입력 5개 예측 결과는 저장소 내 결과 파일(`results.json`, `new_inputs_predictions.json`) 및 보고서에 수록했습니다.
 
-# 변경 및 구현 내역
 
-## 1. 직접 구현·수정한 부분
-- **데이터 준비:** NSMC 원본 다운로드, 공백·결측·빈 문장 제거, 중복 및 test 데이터와 겹치는 문장 제거 후 Train/Validation/Test 분할(`SEED=42`)
-- **어휘 구축:** Train 데이터 기준 토큰 빈도(`MIN_FREQ=2`) 집계, `<PAD>(0)`, `<UNK>(1)` 포함 총 65,729개 어휘 구축 및 `vocab.json` 저장
-- **모델 구현 및 비교:** 다수 클래스 기준선(A), 고정 패딩 LSTM(B), `pack_padded_sequence` 적용 LSTM(C), 참고용 Naive Bayes 학습·평가·저장/불러오기 및 새 입력 예측 구현
-- **추가 분석 기능:** 문장 길이 구간별 성능 분석 및 오답/`<UNK>` 비율 분석 추가(짧은 리뷰·패딩 영향과 미등록어에 따른 오분류 원인 파악 목적)
-
-## 2. 참고한 외부 코드 및 AI 사용 내역
-- NSMC 데이터셋(`e9t/nsmc`), PyTorch 및 scikit-learn 공식 문서 참고
-- 코드 구조 점검, 오류 사례 원인 정리 및 문서 초안 작성에 AI 도구를 활용하였으며, 실제 실행 및 결과 검증은 직접 수행함
-
-## 3. 팀원별 역할
-- 한지은: 데이터 전처리, 어휘 구축, 모델 구현 및 비교 실험, 오류 분석, 문서 및 보고서 작성(단독 진행)
