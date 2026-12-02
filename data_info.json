@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/e9t/nsmc (ratings_train.txt, ratings_test.txt)",
+  "original": {
+    "train": 150000,
+    "test": 50000
+  },
+  "after_cleaning": {
+    "train_full": 145386,
+    "test": 49157
+  },
+  "removed_train_overlap_with_test": 796,
+  "split": {
+    "train": 130847,
+    "valid": 14539,
+    "test": 49157
+  },
+  "valid_ratio_from_train": 0.1,
+  "seed": 42
+}

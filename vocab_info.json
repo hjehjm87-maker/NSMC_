@@ -1,0 +1,13 @@
+{
+  "tokenization": "Regex-based Korean tokenizer",
+  "min_frequency": 2,
+  "vocab_size": 65729,
+  "pad_token": "<PAD>",
+  "pad_id": 0,
+  "unk_token": "<UNK>",
+  "unk_id": 1,
+  "train_size": 130847,
+  "validation_size": 14539,
+  "validation_oov_ratio": 17.7688,
+  "seed": 42
+}
